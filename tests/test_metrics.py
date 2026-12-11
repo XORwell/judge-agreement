@@ -5,10 +5,16 @@ import math
 
 import pytest
 
-from judge_agreement.metrics import (bootstrap_ci, cohen_kappa, fleiss_kappa,
-                                     interpret, krippendorff_alpha,
-                                     percent_agreement, scott_pi,
-                                     weighted_kappa)
+from judge_agreement.metrics import (
+    bootstrap_ci,
+    cohen_kappa,
+    fleiss_kappa,
+    interpret,
+    krippendorff_alpha,
+    percent_agreement,
+    scott_pi,
+    weighted_kappa,
+)
 
 
 def two_by_two(both_yes, a_only, b_only, both_no):

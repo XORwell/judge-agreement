@@ -32,7 +32,8 @@ __all__ = [
 def _paired(a: list, b: list) -> list[tuple]:
     if len(a) != len(b):
         raise ValueError(f"rating lists differ in length: {len(a)} vs {len(b)}")
-    return [(x, y) for x, y in zip(a, b) if x is not None and y is not None]
+    # strict=True documents the invariant the check above just enforced
+    return [(x, y) for x, y in zip(a, b, strict=True) if x is not None and y is not None]
 
 
 def percent_agreement(a: list, b: list) -> float:

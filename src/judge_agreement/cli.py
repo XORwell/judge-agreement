@@ -51,7 +51,15 @@ def read_ratings(path: str) -> dict[str, list]:
     for r in body:
         if not r or not r[0].strip():
             continue
-        for n, cell in zip(names, r[1:]):
+        # A ragged row must not shift ratings onto the wrong rater: pad short
+        # rows with missing values and reject rows that carry extra columns.
+        cells = r[1:]
+        if len(cells) > len(names):
+            raise SystemExit(
+                f"{path}: row {r[0].strip()!r} has {len(cells)} rating columns "
+                f"but the header names {len(names)} raters")
+        cells = cells + [""] * (len(names) - len(cells))
+        for n, cell in zip(names, cells, strict=True):
             out[n].append(cell.strip() or None)
     return out
 

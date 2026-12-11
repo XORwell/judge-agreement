@@ -156,6 +156,10 @@ kappa of 0.80 computed term by term, a Fleiss kappa of -0.20, a Krippendorff
 alpha of 8/15, plus invariants that random ratings land near zero and
 systematic disagreement lands near minus one.
 
+The CLI tests cover the input edge case that matters: a wide-form CSV row with
+fewer columns than the header records a missing rating instead of shifting
+ratings onto the wrong rater, and a row with extra columns is rejected outright.
+
 That last invariant earned its place. An earlier version of the alpha
 implementation normalised observed disagreement by the number of items instead
 of the number of pairable values, which returned -1.02 for ratings drawn at

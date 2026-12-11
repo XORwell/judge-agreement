@@ -37,3 +37,8 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint]
+# Explicit rule set so the result does not drift with the ruff version.
+# E/W pycodestyle, F pyflakes, I import order, UP pyupgrade, B bugbear, C4 comprehensions.
+select = ["E", "W", "F", "I", "UP", "B", "C4"]
