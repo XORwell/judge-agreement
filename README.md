@@ -56,11 +56,20 @@ decides whether a judge is usable, not the model.
 ## Install
 
 ```bash
-pip install judge-agreement          # once published
-pip install -e ".[test]"             # from a clone
+pip install git+https://github.com/XORwell/judge-agreement
 ```
 
-Python 3.11 or newer. No runtime dependencies, no network calls.
+Or from a clone, which is what you want for the test suite:
+
+```bash
+git clone https://github.com/XORwell/judge-agreement && cd judge-agreement
+pip install -e ".[test]"
+pytest
+```
+
+Python 3.11 or newer. No runtime dependencies, no network calls. Not on PyPI:
+the package is small enough to vendor and the name is not worth claiming for a
+tool this size.
 
 ## Input format
 
